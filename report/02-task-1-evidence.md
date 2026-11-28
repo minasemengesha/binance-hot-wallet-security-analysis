@@ -1,7 +1,7 @@
 # Task 1: Evidence and attack reconstruction
 ## Attack-sequence diagram
 
-![## Attack-sequence diagram](diagrams/binance-attack-sequence.png)
+![Attack-sequence diagram](diagrams/binance-attack-sequence.png)
 
 ## Initial Attack Vector Analysis
 
