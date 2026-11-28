@@ -121,45 +121,23 @@ No real funds, production credentials, incident-related infrastructure, or publi
 
 9. Academic Context
 
-Attribute
+Attribute         Description
 
-Description
+University--------Wachemo University
 
-University
+College-----------College of Engineering and Technology
 
-Wachemo University
+Department--------Software Engineering
 
-College
+Program-----------B.Sc. Software Engineering
 
-College of Engineering and Technology
+Academic Year-----Year III
 
-Department
+Semester----------Semester I
 
-Software Engineering
+Course------------SEng7431 – Fundamental of Software Security
 
-Program
-
-B.Sc. Software Engineering
-
-Academic Year
-
-Year III
-
-Semester
-
-Semester I
-
-Course
-
-SEng7431 – Fundamental of Software Security
-
-Assignment
-
-Assignment 2
-
-Project Type
-
-Individual Academic Research
+Project Type-----------------Individual Academic Research
 
 10. Project Status
 
