@@ -1,0 +1,7 @@
+# 1. Introduction
+
+The October 2026 Binance hot-wallet security incident demonstrates how attackers can exploit weaknesses in people, employee devices, credentials, and internal systems to compromise critical financial infrastructure. Rather than directly breaking the cryptographic protection of a wallet, the attackers reportedly gained access through compromised engineering workstations and internal deployment processes, eventually reaching the hot-wallet signing infrastructure.
+
+This report investigates how the incident developed, the technical and organizational weaknesses that enabled it, and the security consequences. It reconstructs the attack sequence using available evidence, analyzes the underlying causes, evaluates the risks through threat modeling, and proposes security controls and practical tests to prevent similar incidents.
+
+My main objective is to understand why a system designed to protect sensitive cryptographic keys could still authorize unauthorized transactions. Through this analysis, I aim to demonstrate that effective security requires more than protecting private keys; it also requires strong authentication, strict authorization, least privilege, continuous monitoring, and secure control of the entire production environment.
