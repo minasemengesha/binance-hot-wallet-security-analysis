@@ -137,7 +137,7 @@ Semester----------Semester I
 
 Course------------SEng7431 – Fundamental of Software Security
 
-Project Type-----------------Individual Academic Research
+Project Type------Individual Academic Research
 
 10. Project Status
 
