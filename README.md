@@ -4,7 +4,7 @@
 
 [![Research](https://img.shields.io/badge/Project-Academic%20Research-blue)]()
 [![Domain](https://img.shields.io/badge/Domain-Software%20Security-purple)]()
-[![Status](https://img.shields.io/badge/Status-In%20Progress-orange)]()
+[![Status](https://img.shields.io/badge/Status-Complete-green)]()
 [![Documentation](https://img.shields.io/badge/Documentation-Markdown-green)]()
 
 ## 1. Project Overview
@@ -141,9 +141,9 @@ Project Type------Individual Academic Research
 
 10. Project Status
 
-Current Status: Research and documentation in progress.
+Current Status: Research and documentation complete.
 
-The repository will be updated as the investigation, technical analysis, threat modeling, and verification planning are completed.
+The repository contains the evidence-based report, threat model, risk assessment, security design, proposed verification plan, conclusion, references, and presentation outline. The verification chapter provides an executable local-test specification, but the test cases were not executed in Binance systems or against real credentials, wallets, or public blockchain networks.
 
 11. References
 

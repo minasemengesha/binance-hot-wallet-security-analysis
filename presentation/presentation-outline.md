@@ -77,6 +77,7 @@ Explain likelihood, impact, and risk ranking.
 - Continuous monitoring and audit logging.
 
 ## Slide 10: Security Testing and Verification
+- Proposed verification plan; test cases are not reported as executed.
 - Local mock signing API.
 - Synthetic credentials and transactions.
 - Tests for unauthorized signing.

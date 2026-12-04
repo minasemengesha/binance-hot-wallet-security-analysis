@@ -46,7 +46,7 @@ These abuse cases represent possible attacks against the simplified system model
 
 ### 4.1.2 Security Test Environment
 
-I propose using a completely isolated local environment to verify the proposed security controls.
+I propose using a completely isolated local environment to verify the proposed security controls. This section specifies the test environment and test cases but does not report execution results: no local test implementation or execution record is included in the repository.
 
 The environment will contain:
 
@@ -57,25 +57,25 @@ The environment will contain:
 5. **Synthetic transactions:** Fake transaction records with sample amounts, destinations, and approval statuses.
 6. **Security logs:** Application and deployment logs used to observe accepted requests, rejected requests, expired credentials, and alerts.
 
-I will not use real Binance systems, real wallets, private keys, production credentials, public blockchain networks, or actual funds. All tests will run locally using synthetic data.
+I will not use real Binance systems, real wallets, private keys, production credentials, public blockchain networks, or actual funds. Any future execution should run locally using synthetic data.
 
 ### 4.1.3 Security Test Matrix
 
-I developed eight test cases from the abuse cases. Each test identifies the security control, procedure, expected secure behavior, and observable evidence.
+I developed eight proposed test cases from the abuse cases. The repository includes the test specification and matrix, but not an executed test harness or result logs. Each test identifies the security control, procedure, expected secure behavior, and observable evidence.
 
 ![Security Test Matrix](../diagrams/security-test-matrix.png)
 
 ### 4.1.4 Expected Test Results and Evaluation
 
-I expect the most important result from TC-01 and TC-03 to be the rejection of unauthorized signing requests. These tests directly verify whether the Signing Service enforces transaction authorization rather than trusting every request that reaches it.
+The proposed most important result from TC-01 and TC-03 is the rejection of unauthorized signing requests. These tests would directly verify whether the Signing Service enforces transaction authorization rather than trusting every request that reaches it.
 
-TC-04 and TC-05 verify that deployment credentials cannot be reused indefinitely or outside their intended scope. This is important because the reported attacker found a deployment token on an engineer's workstation.
+TC-04 and TC-05 would verify that deployment credentials cannot be reused indefinitely or outside their intended scope. This is important because the reported attacker found a deployment token on an engineer's workstation.
 
-TC-06 checks whether the container platform accepts only verified images. This reduces the possibility of deploying an untrusted workload into production.
+TC-06 would check whether the container platform accepts only verified images. This reduces the possibility of deploying an untrusted workload into production.
 
-TC-07 verifies that unusual signing activity can be detected. A secure system should not depend only on preventive controls; it should also identify suspicious behavior and produce useful alerts.
+TC-07 would verify that unusual signing activity can be detected. A secure system should not depend only on preventive controls; it should also identify suspicious behavior and produce useful alerts.
 
-Finally, TC-08 checks whether deployment activities can be traced to a specific test identity and action. This supports accountability and incident investigation.
+Finally, TC-08 would check whether deployment activities can be traced to a specific test identity and action. This supports accountability and incident investigation.
 
 If I execute these tests, I would preserve the request and response records, application logs, deployment logs, and monitoring alerts as evidence. A test should be considered successful only when the observed behavior matches the expected secure behavior.
 
@@ -182,7 +182,7 @@ This is why I recommend combining it with least privilege, separation of privile
 
 Through this verification and critical judgement, I identified four abuse cases covering recruitment-based social engineering, stolen deployment credentials, unauthorized signing requests, and malicious container deployment.
 
-I also developed eight local security tests to verify transaction authorization, credential lifetime and scope, container verification, suspicious activity detection, and audit accountability.
+I also developed eight proposed local security test specifications to assess transaction authorization, credential lifetime and scope, container verification, suspicious activity detection, and audit accountability. Because they were not executed, they provide a verification plan rather than empirical test evidence.
 
 The available evidence shows that Binance replaced Engineer A's device and rotated related credentials in June, but it does not establish whether that event was connected to the October attack or whether the June response addressed the later attack path. A more complete response to a suspected compromise can include organization-wide investigation, credential and token review, internal tooling security, production deployment checks, and stronger transaction authorization.
 
