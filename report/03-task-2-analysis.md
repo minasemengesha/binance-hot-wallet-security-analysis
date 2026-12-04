@@ -177,11 +177,3 @@ This explains the difference between **key confidentiality** and **transaction i
 - MPC can protect the first objective without automatically guaranteeing the second.
 
 Therefore, the incident demonstrates that protecting cryptographic keys is not enough. A secure signing architecture must also enforce strong authorization, transaction validation, and independent approval before signing.
-
-## 2.4 Conclusion
-
-The reported sequence shows compromised developer workstations, exposed deployment credentials, internal tooling, and access to a high-value production service. My analysis is that a transaction-authorization weakness may have contributed to the impact; the public evidence does not establish the specific control failure.
-
-The strongest root-cause explanation is not simply that an engineer executed malicious software. The reported engineering compromise provided a path to production signing operations, and transactions were initiated outside the normal withdrawal process. This supports investigating transaction authorization as a key control area, but does not confirm how the signing service was configured or which check failed.
-
-Although MPC helped protect the confidentiality of the private signing key, it did not independently guarantee the integrity of transactions. Strong authorization checks, credential protection, separation between development and production, and reliable audit controls are therefore essential for securing a transaction-signing system.

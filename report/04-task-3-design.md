@@ -182,21 +182,3 @@ Even after implementing my proposed controls, some risks would remain.
 - **Operational mistakes:** Emergency deployments or configuration changes may accidentally weaken security controls.
 
 For these reasons, I recommend regularly testing authorization policies, reviewing privileged access, monitoring production activity, and conducting incident-response exercises. Security controls should be treated as a continuous process rather than a one-time installation.
-
-## 3.5 Task 3 Conclusion
-
-From my analysis, I conclude that protecting a cryptocurrency signing environment requires more than protecting private keys. The engineering environment, internal tools, deployment credentials, production network, and transaction authorization process must also be secured.
-
-I identified recruitment-based workstation compromise, abuse of internal tooling, and misuse of deployment credentials as the most serious risks. My proposed design combines least privilege, separation of privilege, complete mediation, and defence in depth.
-
-Most importantly, I recommend that the Signing Service independently verify the authorization of every transaction before allowing MPC signing. This ensures that access to the service does not automatically become authority to move funds.
-
----
-
-**References used in Task 3**
-
-[1] Binance, “29 October Binance security incident: Initial findings and response update,” Binance Blog, 3 Nov. 2026.
-
-[3] StepSecurity, “Binance's $6.34 billion hack: Developer machines, AI tooling, and wallet signing,” 30 Oct. 2026, updated 3 Nov. 2026.
-
-[8] Federal Bureau of Investigation, “North Korea responsible for $1.5 billion Bybit hack,” Public Service Announcement I-022625-PSA, 26 Feb. 2025.

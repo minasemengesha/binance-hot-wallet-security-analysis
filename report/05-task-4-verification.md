@@ -177,31 +177,3 @@ However, it would not necessarily have prevented the initial compromise of engin
 If the attacker found another route to compromise the authorization service itself, the control might not be sufficient. Therefore, I would classify it as a strong preventive control for unauthorized signing, but not as a complete prevention mechanism for the entire attack.
 
 This is why I recommend combining it with least privilege, separation of privilege, container verification, credential restrictions, and continuous monitoring.
-
-## 4.4 Task 4 Conclusion
-
-Through this verification and critical judgement, I identified four abuse cases covering recruitment-based social engineering, stolen deployment credentials, unauthorized signing requests, and malicious container deployment.
-
-I also developed eight proposed local security test specifications to assess transaction authorization, credential lifetime and scope, container verification, suspicious activity detection, and audit accountability. Because they were not executed, they provide a verification plan rather than empirical test evidence.
-
-The available evidence shows that Binance replaced Engineer A's device and rotated related credentials in June, but it does not establish whether that event was connected to the October attack or whether the June response addressed the later attack path. A more complete response to a suspected compromise can include organization-wide investigation, credential and token review, internal tooling security, production deployment checks, and stronger transaction authorization.
-
-Finally, I conclude that transaction-level authorization inside the Signing Service is the most important control for preventing unauthorized transactions. Even when an attacker compromises engineering systems, access to the Signing Service should never automatically provide authority to move funds.
-
----
-
-## References used in Task 4
-
-[1] Binance, “29 October Binance security incident: Initial findings and response update,” Binance Blog, 3 Nov. 2026.
-
-[3] StepSecurity, “Binance's $6.34 billion hack: Developer machines, AI tooling, and wallet signing,” 30 Oct. 2026, updated 3 Nov. 2026.
-
-[8] Federal Bureau of Investigation, “North Korea responsible for $1.5 billion Bybit hack,” Public Service Announcement I-022625-PSA, 26 Feb. 2025.
-
-[10] MITRE, “CAPEC-416: Manipulate Human Behavior,” Common Attack Pattern Enumeration and Classification. https://capec.mitre.org/data/definitions/416.html
-
-[11] MITRE, “CAPEC-653: Use of Known Operating System Credentials,” Common Attack Pattern Enumeration and Classification. https://capec.mitre.org/data/definitions/653.html
-
-[12] MITRE, “CAPEC-1: Accessing Functionality Not Properly Constrained by ACLs,” Common Attack Pattern Enumeration and Classification. https://capec.mitre.org/data/definitions/1.html
-
-[13] MITRE, “CAPEC-17: Using Malicious Files,” Common Attack Pattern Enumeration and Classification. https://capec.mitre.org/data/definitions/17.html
