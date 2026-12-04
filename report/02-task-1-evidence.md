@@ -43,41 +43,28 @@ Therefore, this report does not count the June event as a confirmed second initi
 
 ## 1.2 Financial Evidence and Comparison
 
-![Financial evidence comparison infographic](../diagrams/binance-financial-evidence-dashboard.png)
+### Reported Estimates for Affected-Asset Value
 
-**Figure 2.** Comparison of reported losses, frozen funds, and Binance's replenishment estimates.
+The sources cited in this report give affected-asset estimates of approximately **$6.34 billion to $6.36 billion**. These figures should not be read as a single independently verified measure of realized loss:
 
-### Comparison of Financial Estimates
-
-The reported loss estimates range from **$5.91 billion to $6.43 billion**:
-
-- **Chainalysis:** approximately $5.91 billion.
-- **Binance:** approximately $6.34 billion.
-- **TRM Labs:** approximately $6.36 billion.
-- **Elliptic:** approximately $6.43 billion.
+- **Binance:** approximately $6.34 billion in impacted assets [1], [3].
+- **TRM Labs:** approximately $6.36 billion [2].
 
 The estimates differ because the organizations may use different valuation times, asset prices, blockchain coverage, and calculation methodologies. These differences do not necessarily mean that one estimate is incorrect.
 
-### Frozen Funds
+### Frozen or Intercepted Funds
 
-The incident reports contain different estimates of frozen funds:
+Reported frozen or intercepted amounts are separate from the affected-asset estimates above, and can vary by source and reporting time. Binance's later update reported approximately **$2.85 billion** frozen or intercepted, subject to reconciliation and market prices [1], [3]. Earlier updates reported figures of approximately **$2.54 billion** and **$3 billion** [1], [3]. These are time-specific estimates, not amounts that should be added together.
 
-- Binance reported approximately **$2.54 billion** frozen at one point.
-- A later Binance update reported approximately **$3 billion**.
-- Elliptic reported approximately **$2.85 billion**.
-- An additional reported estimate was approximately **$2.7 billion**; its exact source and reporting time are not clearly identified in the assignment material.
+### Binance's Reported Replenishment
 
-These figures should be interpreted in the context of when they were reported and the methods used to calculate them. They should not be presented as if they were all measured at the same time.
+Binance reported that replenishment increased from **90% to 98%** across subsequent updates, with the 98% figure reported as of October 31 [1], [3]. Replenishment means Binance replaced the value of affected token assets; it does not mean that the attacker's funds were recovered or frozen.
 
-### Binance's Replenishment
+### Selected Affected-Asset Figure for This Report
 
-Binance's reported replenishment estimate increased from **90% to 98%** across subsequent updates. Replenishment refers to Binance's reported replacement of the value of affected assets. It is different from freezing the attacker's funds or recovering stolen assets.
+For consistency, this report uses Binance's reported **$6.34 billion in impacted assets** as its primary reference figure [1], [3]. The other estimates are retained for comparison, not as confirmation of an exact realized loss.
 
-### Selected Financial Figure for This Report
-
-For consistency, this report adopts Binance's reported loss estimate of **$6.34 billion** as its primary reference figure. The estimates from Chainalysis, TRM Labs, and Elliptic are retained for comparison.
-
-This is a consistent reporting choice, not a claim that Binance's estimate is the only correct figure.
+This is a consistent reporting choice, not a claim that Binance's estimate is the only correct figure or that the full amount was ultimately unrecovered.
 
 ## 1.3 Evidence Classification and Limitations
 
@@ -90,4 +77,4 @@ The following classifications distinguish reported incident information from ana
 - **Inference:** The June event illustrates the importance of investigating workstation exposure broadly, but the available evidence does not establish that it increased the October attack's access or impact.
 - **Assumption:** No additional technical details about the internal AI tool's abuse mechanism, deployment-token permissions, or signing-service policy configuration are assumed because the assignment does not disclose them.
 
-The financial estimates are not perfectly comparable because their reporting times and calculation methods may differ. The selected $6.34 billion figure is therefore used as the report's consistent baseline, while the other estimates remain part of the evidence comparison.
+The affected-asset estimates are not perfectly comparable because their reporting times and calculation methods may differ. The selected $6.34 billion figure is therefore used as the report's consistent baseline, while the other estimates remain part of the evidence comparison. Frozen or intercepted amounts and Binance's replenishment estimate are reported separately because they describe different outcomes.

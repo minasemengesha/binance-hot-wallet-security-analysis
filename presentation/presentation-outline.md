@@ -24,12 +24,13 @@
 **Visual:** Attack-sequence diagram.
 
 ## Slide 4: Evidence and Financial Impact
-- Reported financial losses.
-- Frozen funds and recovery estimates.
+- Reported value of affected assets (not necessarily realized or unrecovered losses).
+- Funds reportedly frozen or intercepted.
+- Binance's reported replenishment (distinct from recovery of stolen funds).
 - Binance's reported response.
 - Difference between company reports and independent on-chain evidence.
 
-**Visual:** Financial evidence table or dashboard.
+**Visual:** Table separating affected-asset estimates, frozen or intercepted funds, and replenishment.
 
 ## Slide 5: Technical Causes and Vulnerabilities
 - Compromised engineering workstations.
