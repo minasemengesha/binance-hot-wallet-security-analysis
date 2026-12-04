@@ -4,7 +4,7 @@
 
 [![Research](https://img.shields.io/badge/Project-Academic%20Research-blue)]()
 [![Domain](https://img.shields.io/badge/Domain-Software%20Security-purple)]()
-[![Status](https://img.shields.io/badge/Status-Complete-green)]()
+[![Status](https://img.shields.io/badge/Status-PDF%20Rebuild%20Pending-orange)]()
 [![Documentation](https://img.shields.io/badge/Documentation-Markdown-green)]()
 
 ## 1. Project Overview
@@ -144,9 +144,11 @@ Project Type------Individual Academic Research
 
 10. Project Status
 
-Current Status: Research and documentation complete.
+Current Status: Research and Markdown documentation complete; final PDF rebuild pending.
 
-The repository contains the evidence-based report, threat model, risk assessment, security design, proposed verification plan, conclusion, references, and presentation outline. The verification chapter provides an executable local-test specification, but the test cases were not executed in Binance systems or against real credentials, wallets, or public blockchain networks.
+The repository contains the evidence-based report, threat model, risk assessment, security design, proposed verification plan, conclusion, references, and presentation outline. The verification chapter provides a local-test specification, but the test cases were not executed in Binance systems or against real credentials, wallets, or public blockchain networks.
+
+The existing file at `submission/final-report.pdf` predates the latest Markdown corrections and should be regenerated from the final report before submission.
 
 11. References
 
