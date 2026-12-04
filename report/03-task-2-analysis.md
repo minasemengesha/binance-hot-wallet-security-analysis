@@ -4,17 +4,15 @@
 
 The Binance incident was not caused by a direct compromise of the blockchain protocol. Instead, the attacker moved from compromised employee workstations through internal systems and deployment credentials to the production wallet signing service. The following analysis identifies the weakness at each transition and distinguishes reported information from technical inference.
 
-### Transition 1: Internet to Engineer A's Workstation — June 2026
+### Earlier Workstation Exposure: Engineer A's Workstation — June 2026
 
 **Reported evidence:** Engineer A installed a tampered Homebrew package while attempting to obtain an AI coding tool. Binance detected suspicious activity, replaced the device, and rotated related credentials [1], [3].
 
-**Weakness exploited:** The installation of an untrusted software package on a workstation used by a wallet DevOps engineer.
+**Evidence limitation:** The available accounts do not establish that the June event was part of, or enabled, the September-to-October attack chain. It should not be presented as a confirmed initial access vector for the October incident.
 
-**Enabling condition:** The software installation process allowed a potentially malicious package to execute on a work computer with access to valuable engineering information.
+**Security analysis:** The event still illustrates the risk of untrusted software on an engineering workstation and the value of investigating potentially exposed information and credentials. Its relationship to the later attack remains unknown.
 
-**Security analysis:** Software obtained through search results or unofficial sources can introduce malicious code into a developer environment. The attack demonstrated that an employee workstation can become an entry point into an organization's internal infrastructure.
-
-### Transition 2: Internet to Engineer B's Workstation — September 2026
+### Transition 1: Internet to Engineer B's Workstation — September 2026
 
 **Reported evidence:** Engineer B was approached through a legitimate recruitment platform, interviewed, and asked to run a take-home assignment setup on a work computer. The setup replaced a development tool component, `pyenv`, and communicated with an attacker-controlled server without being detected by endpoint protection [1], [3].
 
@@ -24,7 +22,7 @@ The Binance incident was not caused by a direct compromise of the blockchain pro
 
 **Security analysis:** This demonstrates how social engineering can target developers through normal professional activities. Technical security tools alone may not detect malicious activity when it resembles legitimate development operations.
 
-### Transition 3: Engineer B's Workstation to Internal Systems — 20 October 2026
+### Transition 2: Engineer B's Workstation to Internal Systems — 20 October 2026
 
 **Reported evidence:** The attacker used Engineer B's computer and an internal AI tool to gain control of Engineer A's and Engineer C's computers. The attacker also discovered a container deployment token on Engineer A's computer [1], [3].
 
@@ -108,11 +106,11 @@ The signing service initiated transactions outside the normal withdrawal process
 
 **5. Limitations in detection and incident response**
 
-The malicious development component on Engineer B's workstation communicated with an attacker-controlled server without endpoint protection detecting it [1], [3]. In addition, the June response did not prevent a later compromise through another engineer.
+The malicious development component on Engineer B's workstation communicated with an attacker-controlled server without endpoint protection detecting it [1], [3]. Although Binance also reported a workstation event in June, the available evidence does not establish that it was connected to this later compromise.
 
 ### Strongest Counterargument: Human Error
 
-The strongest argument for human error is that Engineer B ran a malicious take-home assignment setup on a company workstation. Engineer A also installed a tampered package while trying to obtain an AI coding tool. Without these actions, the attacker might not have gained the initial access needed to continue the operation.
+The strongest argument for human error is that Engineer B ran a malicious take-home assignment setup on a company workstation. The reported September-to-October attack chain begins with this event. Engineer A's June workstation event is separate in the available evidence, and its connection to the October attack has not been established.
 
 This argument is important because employees must follow secure software installation and recruitment procedures. However, it does not fully explain why the attacker could reach the production signing service and initiate unauthorized transactions.
 

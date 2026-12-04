@@ -81,37 +81,35 @@ If I execute these tests, I would preserve the request and response records, app
 
 The tests are designed to be repeatable. They can be run again after changing authorization rules, token permissions, or deployment policies to check whether the security controls continue to work.
 
-## 4.2 Critical Evaluation of the June Response
+## 4.2 Evaluation of the June Response and Evidence Limits
 
-### 4.2.1 Why the June Response Did Not Prevent the October Theft
+### 4.2.1 What Can Be Concluded About the June Response
 
 In June 2026, Binance detected suspicious activity involving Engineer A's workstation. The company replaced the device and rotated related credentials [1], [3].
 
-I consider this response reasonable because replacing a compromised device and rotating credentials can remove malware and invalidate exposed credentials. However, the October incident demonstrates that these actions alone were not sufficient to prevent another compromise.
+Replacing a potentially compromised device and rotating related credentials are reasonable containment steps. However, the available sources do not establish that the June event was part of, or enabled, the October attack. I therefore cannot conclude that the June response failed to prevent the October theft.
 
-I identified several reasons:
+The incident accounts describe these relevant facts and limitations:
 
-**1. The response focused on the first compromised workstation**
+**1. The June response addressed the known device**
 
-Replacing Engineer A's device addressed the known compromised endpoint. However, the later attack involved another engineer, Engineer B, who was reportedly compromised through a recruitment-based take-home assignment in September [1], [3].
+Replacing Engineer A's device addressed the workstation associated with the June event. The sources separately report that Engineer B was compromised through a recruitment-based take-home assignment in September [1], [3].
 
-This means the attacker could return through a different employee and workstation even after the first device had been replaced.
+The sources do not establish that the same attacker retained access after June or that replacing Engineer A's device caused, or failed to prevent, Engineer B's later compromise.
 
-**2. The broader attack path was not fully eliminated**
+**2. The October attack involved a broader reported attack path**
 
-The reported sequence involved multiple engineer workstations, internal tooling, deployment credentials, and the production signing environment. Replacing one device did not automatically remove every possible access path into the internal environment.
+The September-to-October account describes multiple engineer workstations, internal tooling, deployment credentials, and the production signing environment. Replacing one device cannot by itself establish that every possible organizational exposure has been investigated; whether the June response included broader actions is not established by the sources reviewed.
 
-**3. Credential rotation alone was insufficient**
+**3. The relationship between credential rotation and the later token is unknown**
 
-Rotating credentials is useful, but it does not guarantee that all secrets, tokens, sessions, and other access mechanisms have been identified and invalidated. The case later reports that the attacker found a deployment token on Engineer A's workstation.
+The case later reports that the attacker found a deployment token on Engineer A's workstation. The exact relationship between that token and the June credential rotation is not publicly established.
 
-The exact relationship between the June credential rotation and the later token is not publicly established. Therefore, I cannot claim that the same June credential remained valid. The important lesson is that an organization must identify and review all exposed credentials and privileged access, not only the credentials initially known to be compromised.
+Accordingly, I cannot claim that the same June credential remained valid or that the June rotation was incomplete. A general lesson is to identify and review all potentially exposed credentials and privileged access during incident response.
 
-**4. The recruitment attack introduced a different entry point**
+**4. The September event is a separately reported entry route**
 
-The September compromise reportedly used a legitimate recruitment process and a malicious development setup. This was a different initial access method from the June tampered package [1], [3].
-
-Therefore, the June response did not address every possible way an attacker could compromise an engineer.
+The September compromise reportedly used a recruitment process and malicious development setup [1], [3]. The public accounts reviewed do not establish whether it was connected to the June event.
 
 ### 4.2.2 What a More Complete Response Should Have Included
 
@@ -186,7 +184,7 @@ Through this verification and critical judgement, I identified four abuse cases 
 
 I also developed eight local security tests to verify transaction authorization, credential lifetime and scope, container verification, suspicious activity detection, and audit accountability.
 
-My evaluation of the June response shows that replacing one compromised workstation and rotating related credentials were reasonable actions, but they did not address the full attack path. A more complete response should have included organization-wide investigation, credential and token review, internal tooling security, production deployment checks, and stronger transaction authorization.
+The available evidence shows that Binance replaced Engineer A's device and rotated related credentials in June, but it does not establish whether that event was connected to the October attack or whether the June response addressed the later attack path. A more complete response to a suspected compromise can include organization-wide investigation, credential and token review, internal tooling security, production deployment checks, and stronger transaction authorization.
 
 Finally, I conclude that transaction-level authorization inside the Signing Service is the most important control for preventing unauthorized transactions. Even when an attacker compromises engineering systems, access to the Signing Service should never automatically provide authority to move funds.
 
