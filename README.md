@@ -73,8 +73,11 @@ binance-hot-wallet-security-analysis/
 │   └── references.md
 │
 ├── diagrams/
-│   ├── attack-sequence.mmd
-│   └── data-flow-diagram.mmd
+│   ├── binance-attack-sequence.png
+│   ├── system-data-flow-and-trust-boundaries.png
+│   ├── security-risk-register.png
+│   ├── security-controls-by-attack-stage.png
+│   └── security-test-matrix.png
 │
 ├── presentation/
 │   └── presentation-outline.md
@@ -91,7 +94,7 @@ The following tools and documentation technologies are used to organize and deve
 - **Markdown:** Structured technical documentation.
 - **Git:** Version control and change tracking.
 - **GitHub:** Repository hosting and research organization.
-- **Mermaid:** Technical diagrams and attack-sequence visualization.
+- **PNG diagrams:** Technical visualizations for the attack timeline, data flow, risks, controls, and verification matrix.
 - **Microsoft Word / PDF:** Final academic report preparation and submission.
 
 ## 7. Evidence and Referencing

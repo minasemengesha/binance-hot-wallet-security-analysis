@@ -1,6 +1,6 @@
 # 5. Conclusion
 
-This research has helped me understand that the October 2026 Binance hot-wallet incident was not simply a case of stolen cryptocurrency or a compromised private key. It demonstrated how weaknesses across people, employee workstations, credentials, deployment processes, and internal authorization controls can combine to compromise a critical production system.
+This research has helped me understand that the October 2026 Binance hot-wallet incident was not simply a case of stolen cryptocurrency or a compromised private key. It illustrates how weaknesses across people, employee workstations, credentials, deployment processes, and internal authorization controls can combine to threaten a critical production system.
 
 From my investigation, I found that the attackers reportedly used multiple entry points, including a tampered development package and a malicious recruitment-related assignment. They then moved through the internal environment, gained access to deployment capabilities, and reached the hot-wallet signing infrastructure. Although the MPC mechanism helped protect the confidentiality of the private key, it did not independently guarantee that every transaction submitted for signing was legitimate. This highlights an important security lesson: **protecting cryptographic keys is not enough; organizations must also control and verify what those keys are allowed to authorize.**
 
