@@ -42,7 +42,7 @@ I also consider this threat critical because an engineer's workstation can provi
 
 The FBI's earlier warning about North Korean cyber activity targeting cryptocurrency assets demonstrates that this type of threat should be treated as a serious organizational risk [8]. The FBI warning does not independently prove the exact recruitment method used in this incident, but it provides relevant background for assessing the threat.
 
-These two threats are closely connected: social engineering can compromise an engineering environment, while weak deployment and signing authorization controls can allow that compromise to affect production assets.
+These two threats are closely connected: social engineering can compromise an engineering environment, while insufficient deployment or signing authorization could allow that compromise to affect production assets. The exact control failure in this incident is not publicly established.
 
 ## 3.2 Risk Register
 
@@ -74,15 +74,15 @@ Based on the reported attack sequence and the simplified system model, I identif
 
 I rated likelihood as High (4) because the case describes an attacker using a recruitment process and a malicious take-home assignment to compromise an engineer's workstation. This demonstrates that recruitment-related social engineering was a realistic attack route in this case [1], [3]. The FBI's earlier warning about North Korean cryptocurrency-targeting activity further supports treating the broader threat as credible [8]. I rated impact as Very High (5) because a compromised engineer workstation may expose internal access and credentials that can contribute to a production compromise.
 
-**R2 – Abuse of internal AI tooling**
+**R2 – Potential misuse of internal AI tooling**
 
-I rated likelihood as High (4) because the case reports that the attacker used the internal AI assistant while controlling engineer workstations [1], [3]. I rated impact as Very High (5) because misuse of an internal tool with workstation-level capabilities could help an attacker execute tasks and reach other internal resources. The exact technical mechanism and permissions of the AI assistant have not been disclosed, so this rating is based on the reported capability and attack sequence.
+I rated likelihood as High (4) because incident accounts report that the attacker used an internal AI tool during activity involving compromised engineer workstations [1], [3]. The assignment's simplified model describes the assistant as capable of carrying out tasks on workstations; that model capability is not confirmation of the real tool's permissions. I rated impact as Very High (5) based on the potential consequences if such a tool had broad workstation access. The exact mechanism, permissions, and contribution of the AI tool have not been disclosed, so this is a scenario-based risk rating rather than a finding about the tool's actual configuration.
 
 **R3 – Theft and misuse of deployment credentials**
 
 I rated likelihood as High (4) because the case reports that the attacker found a deployment token on an engineer's workstation and later used deployment access to introduce a container [1], [3]. I rated impact as Very High (5) because deployment access that reaches production infrastructure can create a route toward sensitive services.
 
-**R4 – Signing service accepts an unauthorized transaction**
+**R4 – Out-of-normal-flow transaction signing**
 
 I rated likelihood as Moderate (3). The incident demonstrates that transactions outside the normal withdrawal flow were initiated, but the precise signing-service authorization configuration is undisclosed [1], [3]. I rated impact as Very High (5) because unauthorized signing can result in irreversible blockchain transfers and major financial loss.
 
@@ -164,9 +164,9 @@ MPC protects the private key by distributing key shares, but it does not indepen
 
 Some technical details of the incident have not been publicly disclosed. To complete my security analysis, I made the following assumptions:
 
-1. **Signing Service authorization:** The exact authorization configuration is unknown. I assume that the attacker was able to reach the Signing Service and that its controls did not sufficiently prevent the reported out-of-normal-flow transactions. This is an inference, not a confirmed statement about the internal configuration.
-2. **Deployment token permissions:** The token's exact scope, lifetime, storage method, and restrictions have not been disclosed. I assume that it provided sufficient deployment authority to introduce a workload into the relevant container environment.
-3. **Internal AI assistant:** The exact permissions and technical mechanism used by the attacker are unknown. My analysis relies only on the assignment's statement that the assistant could carry out tasks on engineers' workstations.
+1. **Signing Service authorization:** The exact authorization configuration is unknown. The reported outcome was that the service initiated transactions outside the normal withdrawal process. I infer that transaction authorization may not have been sufficient, but the specific policy or control failure is not confirmed.
+2. **Deployment token permissions:** A deployment token was reportedly found on Engineer A's computer, but its exact scope, lifetime, restrictions, and role in the later deployment are not disclosed. The reports separately state that Engineer A's credentials were used to deploy a container. I do not assume that the discovered token itself was used.
+3. **Internal AI assistant:** Incident accounts report use of an internal AI tool while the attacker accessed other engineers' computers, but do not disclose the tool's permissions or exact technical role. The assignment's simplified model says the assistant can carry out workstation tasks; this is a model assumption, not a confirmed configuration of Binance's tool.
 4. **Production network access:** The exact network segmentation and service-to-service access rules are not publicly established. I therefore recommend restricting communication between deployment workloads and the Signing Service.
 5. **MPC implementation:** I assume the MPC system protected the private key through distributed key shares. I do not assume that MPC alone provided business-level authorization for every transaction.
 

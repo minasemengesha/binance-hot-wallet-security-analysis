@@ -15,13 +15,13 @@
 - Why is wallet-signing infrastructure security important?
 
 ## Slide 3: Attack Reconstruction
-- June 2026: Compromised development package.
-- September 2026: Malicious recruitment assignment.
+- June 2026: Earlier workstation exposure; its link to the October attack is unconfirmed.
+- September 2026: Reported start of the attack chain through a malicious recruitment assignment.
 - October 20: Internal access and lateral movement.
 - October 29: Deployment and signing-service compromise.
 - October 29–30: Unauthorized transactions and response.
 
-**Visual:** Attack-sequence diagram.
+**Visual:** Corrected attack timeline. Replace the existing diagram before presenting because it treats the June workstation event as part of the October attack chain.
 
 ## Slide 4: Evidence and Financial Impact
 - Reported value of affected assets (not necessarily realized or unrecovered losses).
@@ -34,13 +34,14 @@
 
 ## Slide 5: Technical Causes and Vulnerabilities
 - Compromised engineering workstations.
-- Stolen credentials and deployment tokens.
-- Weak separation between development and production.
-- Insufficient transaction-level authorization.
+- Engineer A's credentials were used in deployment; a deployment token was found on the workstation, but its direct role is unknown.
+- Inferred risk: possible weaknesses in development-to-production separation.
+- Inferred risk: transaction authorization may not have prevented out-of-flow signing.
+- Exact AI-tool role, token permissions, and signing-policy failure remain undisclosed.
 - Why MPC alone could not prevent unauthorized signing.
 
 ## Slide 6: Root Cause and Security Impact
-- Human error versus security-design weaknesses.
+- Reported human actions versus inferred system-control weaknesses.
 - Confidentiality.
 - Integrity.
 - Availability.
@@ -51,7 +52,7 @@
 ## Slide 7: Data Flow and Threat Modeling
 - Normal customer withdrawal process.
 - Engineer workstation and deployment path.
-- Internal AI assistant and its potential security implications.
+- Reported use of an internal AI tool; its technical role and permissions are unknown.
 - STRIDE threat analysis.
 
 **Visual:** Data-flow diagram and trust boundaries.
@@ -59,8 +60,8 @@
 ## Slide 8: Risk Assessment
 Present the highest-priority risks:
 - Compromised employee workstations.
-- Stolen deployment credentials.
-- Unauthorized signing requests.
+- Engineer A's credentials were used in deployment; the discovered token's role is unknown.
+- Out-of-normal-flow signing; exact authorization failure is unknown.
 - Malicious container deployment.
 - Recruitment-based social engineering.
 

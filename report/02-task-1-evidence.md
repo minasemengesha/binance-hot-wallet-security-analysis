@@ -1,9 +1,5 @@
 # Task 1: Evidence and Attack Reconstruction
-## 1.1 Attack-Sequence Diagram
-
-![Attack-sequence diagram](../diagrams/binance-attack-sequence.png)
-
-**Figure 1.** Reported attack sequence and earlier workstation exposure, June–30 October 2026.
+## 1.1 Attack Timeline and Trust-Boundary Analysis
 
 ### Attack Timeline and Trust-Boundary Analysis
 
@@ -12,8 +8,8 @@ The sources describe an earlier workstation security event in June and a reporte
 **June 2026 – Earlier workstation exposure:** Engineer A installed a tampered Homebrew package while attempting to obtain an AI coding tool. Binance detected suspicious activity, replaced the device, and rotated related credentials. This event is relevant background, but its connection to the later attack has not been established [1], [3].
 
 1. **September 2026 – Engineer B's workstation:** Engineer B was approached through a recruitment platform and ran a malicious take-home assignment setup on a work computer. A development tool component, `pyenv`, was replaced and communicated with an attacker-controlled server.
-2. **20 October 2026 – Internal environment:** The attacker used Engineer B's compromised computer and an internal AI tool to gain control of the computers belonging to Engineers A and C. The attacker also discovered a container deployment token on Engineer A's computer.
-3. **29 October 2026 – Production deployment:** The attacker used Engineer C's computer and Engineer A's credentials to deploy a container and execute a script that reached the internal wallet signing service.
+2. **20 October 2026 – Internal environment:** Incident accounts report that the attacker used Engineer B's compromised computer and an internal AI tool while gaining access to the computers belonging to Engineers A and C. The tool's precise role and technical mechanism are undisclosed. The attacker also discovered a container deployment token on Engineer A's computer [1], [3].
+3. **29 October 2026 – Production deployment:** The attacker used Engineer C's computer and Engineer A's credentials to deploy a container and execute a script that reached the internal wallet signing service. The sources do not establish the deployment token's exact scope or its precise role in this deployment [1], [3].
 4. **29 October 2026 – Hot-wallet transactions:** On-chain outflows began at approximately 20:05 UTC across ten blockchain networks, with most occurring within about 20 minutes.
 5. **30 October 2026 – Ethereum delegation cleared:** Binance cleared the Ethereum delegation at approximately 00:10 UTC. This was a response to the unauthorized delegation that could have allowed the attacker to sweep new deposits.
 
@@ -22,8 +18,8 @@ The sources describe an earlier workstation security event in June and a reporte
 The attack crossed several important security boundaries:
 
 - **TB1 – Internet to Engineer B's workstation:** The malicious recruitment assignment setup introduced the first reported access in the described September-to-October attack chain.
-- **TB2 – Employee workstations to internal systems:** The attacker used Engineer B's compromised workstation and internal tooling to gain access to other engineers' computers.
-- **TB3 – Workstation to deployment platform:** The attacker used Engineer A's credentials and the deployment token to access the container deployment environment.
+- **TB2 – Employee workstations to internal systems:** Incident accounts report use of Engineer B's compromised workstation and an internal AI tool during access to other engineers' computers. The tool's technical role and permissions are unknown [1], [3].
+- **TB3 – Workstation to deployment platform:** The attacker used Engineer A's credentials in a container deployment and had found a deployment token on Engineer A's computer. The token's exact scope and whether it was directly used are not disclosed [1], [3].
 - **TB4 – Deployment platform to production signing service:** The deployed container provided a path to the internal signing service.
 - **TB5 – Signing service to hot-wallet transactions:** The signing service produced valid signatures for transactions outside the normal withdrawal process.
 
